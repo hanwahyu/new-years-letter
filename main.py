@@ -16,9 +16,18 @@ Happy New Year, Mrs. Hartono. I hope your year is as steady and kind as your cla
 """
 
 def main():
+    text = LETTER
+    if not (1 <= len(text) <= 1000):
+        raise SystemExit(f"letter is {len(text)} chars, must be 1-1000")
+    if not text.strip():
+        raise SystemExit("letter is only whitespace")
+    text.encode("utf-8")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
-        f.write(LETTER)
+        f.write(text)
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        if f.read() != text:
+            raise SystemExit("written entry differs from the letter")
 
 if __name__ == "__main__":
     main()
